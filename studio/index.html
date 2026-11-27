@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Engine Studio — Core Real</title>
+    <link rel="stylesheet" href="./studio.css" />
+  </head>
+  <body>
+    <div class="studio-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span id="engine-led" class="brand-dot"></span>
+          <strong>CORE STUDIO</strong>
+          <span id="core-status-badge" class="badge">STOPPED · 0 ticks</span>
+        </div>
+        <div class="toolbar-actions">
+          <button id="btn-play" class="btn btn-play" type="button">▶ Play</button>
+          <button id="btn-stop" class="btn" type="button">■ Stop</button>
+          <button id="btn-key-pad" class="btn" type="button">⌨ Teclado</button>
+          <button id="btn-spawn-chosen" class="btn btn-accent" type="button">+ Crear</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="viewport-panel">
+          <div class="viewport-header">
+            <div class="viewport-title">
+              <span class="pill">3D CORE</span>
+              <button id="btn-mode-move" class="btn btn-mini active-tool" type="button">Mover</button>
+              <button id="btn-mode-place" class="btn btn-mini" type="button">Colocar</button>
+              <button id="btn-mode-orbit" class="btn btn-mini" type="button">Orbitar</button>
+            </div>
+            <div class="viewport-meta">
+              <span id="viewport-coords" class="mono">X:0 Y:0 Z:0</span>
+              <button id="btn-zoom-in" class="btn btn-mini" type="button">+</button>
+              <button id="btn-zoom-out" class="btn btn-mini" type="button">-</button>
+              <button id="btn-reset-cam" class="btn btn-mini" type="button">Reset</button>
+            </div>
+          </div>
+
+          <div class="viewport-header">
+            <div class="viewport-title">
+              <label class="muted">Tipo:</label>
+              <select id="sel-spawn-kind" class="prop-input" style="width:92px;padding:2px 4px;font-size:11px">
+                <option value="actor">Actor</option>
+                <option value="cube" selected>Cubo</option>
+                <option value="ramp">Rampa</option>
+                <option value="trigger">Trigger</option>
+              </select>
+              <label class="muted">Objetivo:</label>
+              <select id="sel-action-target" class="prop-input" style="width:112px;padding:2px 4px;font-size:11px"></select>
+            </div>
+          </div>
+
+          <div class="viewport-stage">
+            <canvas id="studio-canvas" width="680" height="390"></canvas>
+            <input id="mobile-key-sink" class="key-sink" type="text" autocomplete="off" autocapitalize="off" />
+          </div>
+        </section>
+
+        <section class="tools-panel">
+          <nav class="main-tabs">
+            <button class="main-tab active" data-view="outliner" type="button">Outliner</button>
+            <button class="main-tab" data-view="details" type="button">Details</button>
+            <button class="main-tab" data-view="blueprint" type="button">Event Graph</button>
+            <button class="main-tab" data-view="output" type="button">Core / JSON</button>
+          </nav>
+
+          <div id="view-outliner" class="tab-view active">
+            <div class="sub-header">
+              <span>Entidades en Store</span>
+              <button id="btn-del" class="btn btn-mini btn-danger" type="button">Eliminar</button>
+            </div>
+            <div id="entity-list" class="list-group"></div>
+          </div>
+
+          <div id="view-details" class="tab-view">
+            <div id="inspector-details"></div>
+          </div>
+
+          <div id="view-blueprint" class="tab-view">
+            <div class="sub-header">
+              <span>Nodos & Señales (EventBus)</span>
+              <div class="inline-actions">
+                <button id="btn-add-node" class="btn btn-mini btn-accent" type="button">+ Nodo</button>
+                <button id="btn-trigger-bp" class="btn btn-mini btn-play" type="button">▶ Run</button>
+              </div>
+            </div>
+            <div id="node-list" class="list-group"></div>
+            <canvas id="bp-canvas" width="600" height="145" class="bp-canvas"></canvas>
+            <pre id="event-log" class="code-box">[EngineKernel] Núcleo listo.</pre>
+          </div>
+
+          <div id="view-output" class="tab-view">
+            <div class="sub-header">
+              <span>Estado del Núcleo & Escena</span>
+              <div class="inline-actions">
+                <button id="btn-mode-rt" class="btn btn-mini" type="button">Núcleo</button>
+                <button id="btn-mode-json" class="btn btn-mini btn-accent" type="button">JSON</button>
+              </div>
+            </div>
+            <pre id="dock-output" class="code-box tall"></pre>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./studio-app.js"></script>
+  </body>
+</html>
