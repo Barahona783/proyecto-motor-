@@ -82,13 +82,13 @@ impl MemoryBudget {
     }
 
     pub fn set_limit(&mut self, limit_bytes: Option<u64>) -> Result<(), MemoryBudgetError> {
-        if let Some(limit) = limit_bytes {
-            if limit < self.used_bytes {
-                return Err(MemoryBudgetError::LimitBelowUsage {
-                    used_bytes: self.used_bytes,
-                    new_limit_bytes: limit,
-                });
-            }
+        if let Some(limit) = limit_bytes
+            && limit < self.used_bytes
+        {
+            return Err(MemoryBudgetError::LimitBelowUsage {
+                used_bytes: self.used_bytes,
+                new_limit_bytes: limit,
+            });
         }
 
         self.limit_bytes = limit_bytes;
@@ -101,14 +101,14 @@ impl MemoryBudget {
             .checked_add(bytes)
             .ok_or(MemoryBudgetError::CounterOverflow)?;
 
-        if let Some(limit) = self.limit_bytes {
-            if next_used > limit {
-                return Err(MemoryBudgetError::LimitExceeded {
-                    requested_bytes: bytes,
-                    used_bytes: self.used_bytes,
-                    limit_bytes: limit,
-                });
-            }
+        if let Some(limit) = self.limit_bytes
+            && next_used > limit
+        {
+            return Err(MemoryBudgetError::LimitExceeded {
+                requested_bytes: bytes,
+                used_bytes: self.used_bytes,
+                limit_bytes: limit,
+            });
         }
 
         self.used_bytes = next_used;
